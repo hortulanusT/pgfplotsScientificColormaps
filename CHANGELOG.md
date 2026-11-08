@@ -37,6 +37,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   so `test.tex` can build with the `standalone` class.
 
 ### Fixed
+- `.DS_Store` is no longer tracked (it was already listed in
+  `.gitignore`).
 - Generated packages end with `\pgfplotsset{colormap name=<name>}`, making
   the eponymous continuous colormap the deterministic document default.
   Previously, every `/pgfplots/colormap` definition silently activated
