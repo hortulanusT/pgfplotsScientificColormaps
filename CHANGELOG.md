@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Missing = inserted for \ifnum`.
 - Regression test asserting that generated files contain no scientific
   notation.
+- Remove the documented `--include-cyclic` flag from the README;
+  it never existed in `translate_colormaps.py`.
 
 ## [1.0.0] — 2026-04-12
 

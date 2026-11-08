@@ -92,8 +92,7 @@ Each colormap provides:
 > These are cyclic/omnidirectional versions of diverging maps. They are
 > present in the upstream data but intentionally excluded from generation
 > because PGFplots handles cyclic colormaps differently and their inclusion
-> would require separate handling. Add `--include-cyclic` to the script if
-> you need them.
+> would require separate handling.
 
 ## Version
 
