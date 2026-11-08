@@ -1,5 +1,5 @@
-ScientificColourMaps8/
-ScientificColourMaps8.zip
+ScientificColourMaps[0-9]*/
+ScientificColourMaps[0-9]*.zip
 
 .DS_Store
 __pycache__/

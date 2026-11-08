@@ -9,7 +9,28 @@ if str(REPO_ROOT) not in sys.path:
 import translate_colormaps
 
 
-SOURCE_DIR = REPO_ROOT / "ScientificColourMaps8"
+def source_dir():
+    """Locate the downloaded Scientific Colour Maps source directory.
+
+    The directory name carries the upstream major version
+    (ScientificColourMaps8, ScientificColourMaps9, ...), so it is
+    discovered by pattern instead of a hardcoded name; otherwise the
+    tests would break whenever the upstream-update automation moves to
+    a new major version.
+    """
+    candidates = [
+        path for path in REPO_ROOT.glob("ScientificColourMaps[0-9]*")
+        if path.is_dir()
+    ]
+    if not candidates:
+        raise FileNotFoundError(
+            f"No ScientificColourMaps<N> source directory found in {REPO_ROOT}; "
+            "run 'make download' first"
+        )
+    return max(candidates, key=lambda p: int(re.search(r"\d+$", p.name).group()))
+
+
+SOURCE_DIR = source_dir()
 
 
 def selected_source_directories():

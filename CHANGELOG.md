@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- The upstream-update workflow queries Zenodo's InvenioRDM API through
+  `scripts/detect_upstream_update.py` and `scripts/apply_upstream_update.py`
+  (extracted from inline workflow code), derives the version-specific
+  download URL and directory names, and installs `texlive-latex-extra`
+  so `test.tex` can build with the `standalone` class.
+
 ### Fixed
 - Format all colour values in generated `.sty` files as fixed-point decimals.
   Small values were previously emitted in scientific notation (e.g. `3e-05`),
@@ -14,6 +21,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   notation.
 - Remove the documented `--include-cyclic` flag from the README;
   it never existed in `translate_colormaps.py`.
+- The upstream-update flow no longer breaks on a major version bump:
+  `.gitignore` now ignores the downloaded source tree and zip for any
+  major version (previously only version 8, so a v9 update would have
+  committed ~80 MB of upstream source data to the automated update PR),
+  and the test suite discovers the downloaded source directory by pattern
+  instead of hardcoding `ScientificColourMaps8`. Upstream updates also
+  patch the remaining `ScientificColourMaps8` mentions in the README and
+  the `--input` default of `translate_colormaps.py`.
 
 ### Added
 - `make test-latex` compiles a generated `loadall.tex` document that loads

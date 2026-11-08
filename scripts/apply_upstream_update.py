@@ -42,6 +42,16 @@ def main():
         f'SCIENTIFIC_COLOUR_MAPS_VERSION_DOI = "{latest_doi}"',
         translate_text,
     )
+    translate_text = re.sub(
+        r'default="ScientificColourMaps[0-9]+"',
+        f'default="{latest_source_dir}"',
+        translate_text,
+    )
+    translate_text = re.sub(
+        r'\(default: ScientificColourMaps[0-9]+\)',
+        f'(default: {latest_source_dir})',
+        translate_text,
+    )
     translate_path.write_text(translate_text, encoding="utf-8")
 
     # --- Makefile ---
@@ -88,6 +98,16 @@ def main():
     readme_text = re.sub(
         r'> https://doi\.org/10\.5281/zenodo\.[0-9]+',
         f'> https://doi.org/{latest_doi}',
+        readme_text,
+    )
+    readme_text = re.sub(
+        r'ScientificColourMaps[0-9]+\.zip',
+        latest_zip_filename,
+        readme_text,
+    )
+    readme_text = re.sub(
+        r'ScientificColourMaps[0-9]+/',
+        f'{latest_source_dir}/',
         readme_text,
     )
     readme_path.write_text(readme_text, encoding="utf-8")
