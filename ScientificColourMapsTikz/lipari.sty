@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {lipari}{
@@ -593,15 +594,18 @@
   {draw=none, fill=lipari CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = lipari
-  },
-  bar cycle list/.style = {
-    cycle list name= lipari fill
-  },
-  area cycle list/.style = {
-    cycle list name= lipari fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = lipari
+    },
+    bar cycle list/.style = {
+      cycle list name= lipari fill
+    },
+    area cycle list/.style = {
+      cycle list name= lipari fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

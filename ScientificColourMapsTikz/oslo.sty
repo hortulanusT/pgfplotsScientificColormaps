@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {oslo}{
@@ -593,15 +594,18 @@
   {draw=none, fill=oslo CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = oslo
-  },
-  bar cycle list/.style = {
-    cycle list name= oslo fill
-  },
-  area cycle list/.style = {
-    cycle list name= oslo fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = oslo
+    },
+    bar cycle list/.style = {
+      cycle list name= oslo fill
+    },
+    area cycle list/.style = {
+      cycle list name= oslo fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

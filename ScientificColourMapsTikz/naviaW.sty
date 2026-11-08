@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {naviaW}{
@@ -593,15 +594,18 @@
   {draw=none, fill=naviaW CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = naviaW
-  },
-  bar cycle list/.style = {
-    cycle list name= naviaW fill
-  },
-  area cycle list/.style = {
-    cycle list name= naviaW fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = naviaW
+    },
+    bar cycle list/.style = {
+      cycle list name= naviaW fill
+    },
+    area cycle list/.style = {
+      cycle list name= naviaW fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

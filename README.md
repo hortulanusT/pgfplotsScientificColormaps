@@ -54,10 +54,24 @@ cp ScientificColourMapsTikz/*.sty arealegendstyle.sty ~/texmf/tex/latex/colormap
 ### 4. Use in LaTeX
 
 ```latex
-\usepackage{ScientificColourMapsTikz/batlow}   % during development
+\usepackage[activate]{ScientificColourMapsTikz/batlow}   % during development
 % or, after installing:
-\usepackage{batlow}
+\usepackage[activate]{batlow}
 ```
+
+Loading a package only defines its colormaps and makes the eponymous
+colormap the document default. The optional `activate` flag — available
+for the categorical maps — additionally opts in to the global styling
+that used to be applied unconditionally:
+
+- `every axis` uses the map's line cycle list,
+- `bar cycle list` and `area cycle list` use its fill cycle list,
+- `area legend` and `bar legend` render filled colour swatches
+  (the style definitions live centrally in `arealegendstyle.sty` and
+  can also be applied manually with `\pgfplotsset{scm legend styles}`).
+
+Prefer local control? Load the package without the option and set
+`cycle list name=batlow`, `area legend`, and friends on individual axes.
 
 See `test.tex` for a full working example including surface plots, discrete
 colormaps, line cycle lists, stacked area charts, and grouped bar charts.

@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {turku}{
@@ -593,15 +594,18 @@
   {draw=none, fill=turku CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = turku
-  },
-  bar cycle list/.style = {
-    cycle list name= turku fill
-  },
-  area cycle list/.style = {
-    cycle list name= turku fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = turku
+    },
+    bar cycle list/.style = {
+      cycle list name= turku fill
+    },
+    area cycle list/.style = {
+      cycle list name= turku fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

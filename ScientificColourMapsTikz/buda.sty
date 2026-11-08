@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {buda}{
@@ -593,15 +594,18 @@
   {draw=none, fill=buda CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = buda
-  },
-  bar cycle list/.style = {
-    cycle list name= buda fill
-  },
-  area cycle list/.style = {
-    cycle list name= buda fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = buda
+    },
+    bar cycle list/.style = {
+      cycle list name= buda fill
+    },
+    area cycle list/.style = {
+      cycle list name= buda fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {glasgow}{
@@ -593,15 +594,18 @@
   {draw=none, fill=glasgow CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = glasgow
-  },
-  bar cycle list/.style = {
-    cycle list name= glasgow fill
-  },
-  area cycle list/.style = {
-    cycle list name= glasgow fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = glasgow
+    },
+    bar cycle list/.style = {
+      cycle list name= glasgow fill
+    },
+    area cycle list/.style = {
+      cycle list name= glasgow fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

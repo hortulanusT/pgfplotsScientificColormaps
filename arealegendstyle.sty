@@ -1,55 +1,62 @@
 % Central home of the legend styles shared by the generated Scientific
-% Colour Maps packages: they load this file instead of shipping their
-% own copies of the area/bar legend overrides.
+% Colour Maps packages: they load this file and reference the bundle
+% below instead of shipping their own copies.
+%
+% Loading this file has no side effects -- it only *defines* styles.
+% Activate the filled legend swatches with
+%   \pgfplotsset{scm legend styles}
+% or by loading a categorical colormap package with the [activate]
+% option, e.g. \usepackage[activate]{batlow}.
 \ProvidesPackage{arealegendstyle}[2026/11/08 Filled legend swatches for PGFplots]
 \RequirePackage{pgfplots}
 
 \pgfplotsset{
-  area legend/.style = {
-    legend image code/.code = {
-      \fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
-    }
-  },
-  bar legend/.style = {
-    legend image code/.code = {
-      \fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
-    }
-  },
-  xbar legend/.style={
-      legend image code/.code={
-          \fill [##1,/tikz/.cd,bar width=3pt,yshift=-0.2em,bar shift=0pt]
-          plot coordinates {(0cm,0.8em) (2*\pgfplotbarwidth,0.6em)};
-      },
-  },
-  ybar legend/.style={
-      legend image code/.code={
-          \fill [##1,/tikz/.cd,bar width=3pt,yshift=-0.2em,bar shift=0pt]
-          plot coordinates {(0cm,0.8em) (2*\pgfplotbarwidth,0.6em)};
-      },
-  },
-  xbar interval legend/.style={
-      legend image code/.code={
-          \fill [##1,/tikz/.cd,yshift=-0.2em,bar interval width=0.7,bar interval shift=0.5]
-          plot coordinates {(0cm,0.8em) (5pt,0.6em) (10pt,0.6em)};
-      },
-  },
-  ybar interval legend/.style={
-      legend image code/.code={
-          \fill [##1,/tikz/.cd,yshift=-0.2em,bar interval width=0.7,bar interval shift=0.5]
-          plot coordinates {(0cm,0.8em) (5pt,0.6em) (10pt,0.6em)};
-      },
-  },
-  single xbar legend/.style={
-      legend image code/.code={
-          \fill[##1,/tikz/.cd,bar width=6pt,yshift=0.2ex,bar shift=0pt]
-          plot coordinates {(0.8em,0pt)};
-      },
-  },
-  single ybar legend/.style={
-      legend image code/.code={
-          \fill[##1,/tikz/.cd,bar width=6pt,yshift=-0.2em,bar shift=0pt]
-          plot coordinates {(0pt,0.8em)};
-      },
-  },
+  /pgfplots/scm legend styles/.style = {
+    /pgfplots/area legend/.style = {
+      /pgfplots/legend image code/.code = {
+        \fill[####1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
+      }
+    },
+    /pgfplots/bar legend/.style = {
+      /pgfplots/legend image code/.code = {
+        \fill[####1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
+      }
+    },
+    /pgfplots/xbar legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill [####1,/tikz/.cd,bar width=3pt,yshift=-0.2em,bar shift=0pt]
+            plot coordinates {(0cm,0.8em) (2*\pgfplotbarwidth,0.6em)};
+        },
+    },
+    /pgfplots/ybar legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill [####1,/tikz/.cd,bar width=3pt,yshift=-0.2em,bar shift=0pt]
+            plot coordinates {(0cm,0.8em) (2*\pgfplotbarwidth,0.6em)};
+        },
+    },
+    /pgfplots/xbar interval legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill [####1,/tikz/.cd,yshift=-0.2em,bar interval width=0.7,bar interval shift=0.5]
+            plot coordinates {(0cm,0.8em) (5pt,0.6em) (10pt,0.6em)};
+        },
+    },
+    /pgfplots/ybar interval legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill [####1,/tikz/.cd,yshift=-0.2em,bar interval width=0.7,bar interval shift=0.5]
+            plot coordinates {(0cm,0.8em) (5pt,0.6em) (10pt,0.6em)};
+        },
+    },
+    /pgfplots/single xbar legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill[####1,/tikz/.cd,bar width=6pt,yshift=0.2ex,bar shift=0pt]
+            plot coordinates {(0.8em,0pt)};
+        },
+    },
+    /pgfplots/single ybar legend/.style={
+        /pgfplots/legend image code/.code={
+            \fill[####1,/tikz/.cd,bar width=6pt,yshift=-0.2em,bar shift=0pt]
+            plot coordinates {(0pt,0.8em)};
+        },
+    },
+  }
 }
-  

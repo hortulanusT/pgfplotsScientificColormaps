@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {imola}{
@@ -593,15 +594,18 @@
   {draw=none, fill=imola CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = imola
-  },
-  bar cycle list/.style = {
-    cycle list name= imola fill
-  },
-  area cycle list/.style = {
-    cycle list name= imola fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = imola
+    },
+    bar cycle list/.style = {
+      cycle list name= imola fill
+    },
+    area cycle list/.style = {
+      cycle list name= imola fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

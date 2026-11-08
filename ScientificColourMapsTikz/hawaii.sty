@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {hawaii}{
@@ -593,15 +594,18 @@
   {draw=none, fill=hawaii CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = hawaii
-  },
-  bar cycle list/.style = {
-    cycle list name= hawaii fill
-  },
-  area cycle list/.style = {
-    cycle list name= hawaii fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = hawaii
+    },
+    bar cycle list/.style = {
+      cycle list name= hawaii fill
+    },
+    area cycle list/.style = {
+      cycle list name= hawaii fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

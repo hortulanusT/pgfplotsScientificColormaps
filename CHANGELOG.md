@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **Breaking**: loading a categorical colormap package no longer re-styles
+  every plot in the document. The `every axis` cycle list, `bar cycle list`,
+  `area cycle list`, and legend-style overrides are only applied when the
+  package is loaded with the new `activate` option
+  (`\usepackage[activate]{batlow}`); a plain load only defines the
+  colormaps (and pins the eponymous one as default). Documents relying
+  on the unconditional overrides must add the option — `test.tex` does.
+  Verified programmatically: with `[activate]`, all `test.tex` pages are
+  pixel-identical to before; a plain load renders pixel-identical to a
+  document without any colormap package; legend swatches are filled
+  rectangles with the option and outlined without it.
+- **Breaking**: `arealegendstyle.sty` no longer overrides any styles when
+  loaded. Its legend styles (now including the previously missing
+  `bar legend`) are collected in the `scm legend styles` style, applied by
+  the `[activate]` option of categorical packages or manually via
+  `\pgfplotsset{scm legend styles}`.
 - Legend styles are centralized in `arealegendstyle.sty` instead of being
   duplicated into every generated categorical package: the file now carries
   proper `\ProvidesPackage`/`\RequirePackage{pgfplots}` headers and the

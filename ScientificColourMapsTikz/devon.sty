@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {devon}{
@@ -593,15 +594,18 @@
   {draw=none, fill=devon CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = devon
-  },
-  bar cycle list/.style = {
-    cycle list name= devon fill
-  },
-  area cycle list/.style = {
-    cycle list name= devon fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = devon
+    },
+    bar cycle list/.style = {
+      cycle list name= devon fill
+    },
+    area cycle list/.style = {
+      cycle list name= devon fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {tokyo}{
@@ -593,15 +594,18 @@
   {draw=none, fill=tokyo CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = tokyo
-  },
-  bar cycle list/.style = {
-    cycle list name= tokyo fill
-  },
-  area cycle list/.style = {
-    cycle list name= tokyo fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = tokyo
+    },
+    bar cycle list/.style = {
+      cycle list name= tokyo fill
+    },
+    area cycle list/.style = {
+      cycle list name= tokyo fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

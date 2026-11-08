@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {batlowK}{
@@ -593,15 +594,18 @@
   {draw=none, fill=batlowK CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = batlowK
-  },
-  bar cycle list/.style = {
-    cycle list name= batlowK fill
-  },
-  area cycle list/.style = {
-    cycle list name= batlowK fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = batlowK
+    },
+    bar cycle list/.style = {
+      cycle list name= batlowK fill
+    },
+    area cycle list/.style = {
+      cycle list name= batlowK fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

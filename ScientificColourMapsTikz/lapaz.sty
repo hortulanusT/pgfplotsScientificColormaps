@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {lapaz}{
@@ -593,15 +594,18 @@
   {draw=none, fill=lapaz CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = lapaz
-  },
-  bar cycle list/.style = {
-    cycle list name= lapaz fill
-  },
-  area cycle list/.style = {
-    cycle list name= lapaz fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = lapaz
+    },
+    bar cycle list/.style = {
+      cycle list name= lapaz fill
+    },
+    area cycle list/.style = {
+      cycle list name= lapaz fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

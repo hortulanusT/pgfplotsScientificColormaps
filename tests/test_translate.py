@@ -140,11 +140,41 @@ def test_generated_styles_do_not_ship_legend_styles(tmp_path):
         )
 
 
+def test_categorical_styles_gate_global_activation_behind_option(tmp_path):
+    # Loading a categorical package must not re-style the whole document:
+    # the global overrides live inside the [activate] option body.
+    translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
+
+    for colourmap_dir in selected_source_directories():
+        colourmap = colourmap_dir.name
+        content = (tmp_path / f"{colourmap}.sty").read_text(encoding="utf-8")
+        has_categorical = (colourmap_dir / "CategoricalPalettes").exists()
+
+        if has_categorical:
+            assert "\\RequirePackage{arealegendstyle}" in content
+            assert "\\DeclareOption{activate}" in content
+            assert "\\ProcessOptions\\relax" in content
+            activate_body = content[content.index("\\DeclareOption{activate}"):]
+            assert "scm legend styles" in activate_body
+            assert f"cycle list name = {colourmap}" in activate_body
+            # nothing global may be applied outside the option body
+            before_option = content[: content.index("\\DeclareOption{activate}")]
+            assert "every axis" not in before_option
+            assert "cycle list name" not in before_option
+            assert "scm legend styles" not in before_option
+        else:
+            assert "\\DeclareOption" not in content
+            assert "\\ProcessOptions" not in content
+            assert "arealegendstyle" not in content
+
+
 def test_arealegendstyle_is_central_home_of_legend_styles():
     content = (REPO_ROOT / "arealegendstyle.sty").read_text(encoding="utf-8")
 
     assert "\\ProvidesPackage{arealegendstyle}" in content
     assert "\\RequirePackage{pgfplots}" in content
+    # the styles bundle applied by the [activate] option
+    assert "/pgfplots/scm legend styles/.style" in content
     # the two styles the generated categorical packages rely on
     assert "area legend/.style" in content
     assert "bar legend/.style" in content

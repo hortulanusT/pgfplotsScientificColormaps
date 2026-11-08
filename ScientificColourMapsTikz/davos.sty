@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {davos}{
@@ -593,15 +594,18 @@
   {draw=none, fill=davos CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = davos
-  },
-  bar cycle list/.style = {
-    cycle list name= davos fill
-  },
-  area cycle list/.style = {
-    cycle list name= davos fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = davos
+    },
+    bar cycle list/.style = {
+      cycle list name= davos fill
+    },
+    area cycle list/.style = {
+      cycle list name= davos fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

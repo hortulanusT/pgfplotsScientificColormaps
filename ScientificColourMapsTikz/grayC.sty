@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {grayC}{
@@ -593,15 +594,18 @@
   {draw=none, fill=grayC CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = grayC
-  },
-  bar cycle list/.style = {
-    cycle list name= grayC fill
-  },
-  area cycle list/.style = {
-    cycle list name= grayC fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = grayC
+    },
+    bar cycle list/.style = {
+      cycle list name= grayC fill
+    },
+    area cycle list/.style = {
+      cycle list name= grayC fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

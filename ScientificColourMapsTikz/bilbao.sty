@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {bilbao}{
@@ -593,15 +594,18 @@
   {draw=none, fill=bilbao CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = bilbao
-  },
-  bar cycle list/.style = {
-    cycle list name= bilbao fill
-  },
-  area cycle list/.style = {
-    cycle list name= bilbao fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = bilbao
+    },
+    bar cycle list/.style = {
+      cycle list name= bilbao fill
+    },
+    area cycle list/.style = {
+      cycle list name= bilbao fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

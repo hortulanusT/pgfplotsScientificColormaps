@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {acton}{
@@ -593,15 +594,18 @@
   {draw=none, fill=acton CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = acton
-  },
-  bar cycle list/.style = {
-    cycle list name= acton fill
-  },
-  area cycle list/.style = {
-    cycle list name= acton fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = acton
+    },
+    bar cycle list/.style = {
+      cycle list name= acton fill
+    },
+    area cycle list/.style = {
+      cycle list name= acton fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax

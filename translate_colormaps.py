@@ -80,8 +80,14 @@ def generate_styles(org_path, tikz_path):
           f"[{SCIENTIFIC_COLOUR_MAPS_DATE} Scientific Colour Maps {SCIENTIFIC_COLOUR_MAPS_VERSION}]\n\n"
       )
 
+      has_categorical = colourmap.joinpath("CategoricalPalettes").exists()
+
       f.write(f"\\RequirePackage{{xcolor}}\n")
-      f.write(f"\\RequirePackage{{pgfplots}}\n\n")
+      f.write(f"\\RequirePackage{{pgfplots}}\n")
+      if has_categorical:
+        # central home of the legend styles applied by [activate]
+        f.write(f"\\RequirePackage{{arealegendstyle}}\n")
+      f.write(f"\n")
 
       cmap_data = np.loadtxt(colourmap.joinpath(f"{colourmap.stem}.txt"))
 
@@ -107,7 +113,7 @@ def generate_styles(org_path, tikz_path):
       # <name> the default colormap.
       f.write(f"\\pgfplotsset{{colormap name={colourmap.stem}}}\n\n")
 
-      if colourmap.joinpath("CategoricalPalettes").exists():
+      if has_categorical:
         categorie_colours = np.loadtxt(colourmap.joinpath("CategoricalPalettes", f"{colourmap.stem}S.txt"))
         
         f.write(f"\\definecolorset{{rgb}}{{{colourmap.stem}}}{{}}{{\n")
@@ -128,17 +134,26 @@ def generate_styles(org_path, tikz_path):
         f.write(f"  {{draw=none, fill={colourmap.stem} {ALPHABET[len(categorie_colours)-1]}}}\n")
         f.write(f"}}\n\n")
 
-        f.write(f"\\pgfplotsset{{\n")
-        f.write(f"  every axis/.append style = {{\n")
-        f.write(f"    cycle list name = {colourmap.stem}\n")
-        f.write(f"  }},\n")
-        f.write(f"  bar cycle list/.style = {{\n")
-        f.write(f"    cycle list name= {colourmap.stem} fill\n")
-        f.write(f"  }},\n")
-        f.write(f"  area cycle list/.style = {{\n")
-        f.write(f"    cycle list name= {colourmap.stem} fill\n")
-        f.write(f"  }},\n")
-        f.write(f"}}\n\n")
+        # Loading a package must not silently re-style every plot in the
+        # document, so the global overrides (axis cycle list, bar/area
+        # cycle lists, legend styles) are only applied when the user opts
+        # in via the [activate] package option. The legend styles
+        # themselves live centrally in arealegendstyle.sty.
+        f.write(f"\\DeclareOption{{activate}}{{\n")
+        f.write(f"  \\pgfplotsset{{\n")
+        f.write(f"    every axis/.append style = {{\n")
+        f.write(f"      cycle list name = {colourmap.stem}\n")
+        f.write(f"    }},\n")
+        f.write(f"    bar cycle list/.style = {{\n")
+        f.write(f"      cycle list name= {colourmap.stem} fill\n")
+        f.write(f"    }},\n")
+        f.write(f"    area cycle list/.style = {{\n")
+        f.write(f"      cycle list name= {colourmap.stem} fill\n")
+        f.write(f"    }},\n")
+        f.write(f"    scm legend styles\n")
+        f.write(f"  }}\n")
+        f.write(f"}}\n")
+        f.write(f"\\ProcessOptions\\relax\n")
 
 
 def main(argv=None):

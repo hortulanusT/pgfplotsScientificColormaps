@@ -5,6 +5,7 @@
 
 \RequirePackage{xcolor}
 \RequirePackage{pgfplots}
+\RequirePackage{arealegendstyle}
 
 \pgfplotsset{
   /pgfplots/colormap = {nuuk}{
@@ -593,15 +594,18 @@
   {draw=none, fill=nuuk CV}
 }
 
-\pgfplotsset{
-  every axis/.append style = {
-    cycle list name = nuuk
-  },
-  bar cycle list/.style = {
-    cycle list name= nuuk fill
-  },
-  area cycle list/.style = {
-    cycle list name= nuuk fill
-  },
+\DeclareOption{activate}{
+  \pgfplotsset{
+    every axis/.append style = {
+      cycle list name = nuuk
+    },
+    bar cycle list/.style = {
+      cycle list name= nuuk fill
+    },
+    area cycle list/.style = {
+      cycle list name= nuuk fill
+    },
+    scm legend styles
+  }
 }
-
+\ProcessOptions\relax
