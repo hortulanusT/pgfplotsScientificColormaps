@@ -4,6 +4,7 @@ name: Release
   push:
     tags:
       - 'scm-v*'
+      - 'v*'
   workflow_dispatch: {}
 
 permissions:
@@ -37,11 +38,25 @@ jobs:
       - name: Run test suite
         run: make test
 
-      - name: Build LaTeX document
+      - name: Generate package load test
+        run: make loadall.tex
+
+      - name: Build LaTeX documents
         uses: xu-cheng/latex-action@4.1.0
         with:
-          root_file: test.tex
+          root_file: |
+            test.tex
+            loadall.tex
           docker_image: texlive/texlive:latest
+
+      - name: Collect upstream Scientific Colour Maps metadata
+        id: scm
+        run: |
+          {
+            echo "version=$(python -c 'import translate_colormaps as t; print(t.SCIENTIFIC_COLOUR_MAPS_VERSION)')"
+            echo "doi=$(python -c 'import translate_colormaps as t; print(t.SCIENTIFIC_COLOUR_MAPS_VERSION_DOI)')"
+            echo "date=$(python -c 'import translate_colormaps as t; print(t.SCIENTIFIC_COLOUR_MAPS_DATE)')"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Prepare release bundle
         run: |
@@ -56,6 +71,19 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3
         with:
+          name: ${{ github.ref_name }} (Scientific Colour Maps ${{ steps.scm.outputs.version }})
+          body: |
+            Release bundle generated from **Scientific Colour Maps
+            ${{ steps.scm.outputs.version }}** by Fabio Crameri
+            (released ${{ steps.scm.outputs.date }},
+            [DOI ${{ steps.scm.outputs.doi }}](https://doi.org/${{ steps.scm.outputs.doi }})).
+
+            The bundle contains all generated `.sty` packages, the central
+            `arealegendstyle.sty`, `test.pdf`, and documentation.
+
+            See
+            [CHANGELOG.md](https://github.com/hortulanusT/pgfplotsScientificColormaps/blob/main/CHANGELOG.md)
+            for the changes in this release.
           generate_release_notes: true
           files: |
             ScientificColourMapsTikz-${{ github.ref_name }}.zip

@@ -117,14 +117,16 @@ Each colormap provides:
 
 | Component | Version | Date |
 |---|---|---|
-| This repository | v1.0.0 | 2026-04-12 |
+| This repository | v1.1.0 | 2026-11-08 |
 | Scientific Colour Maps | 8.0.1 | 2023-10-05 |
 | Zenodo DOI | [10.5281/zenodo.8409685](https://doi.org/10.5281/zenodo.8409685) | |
 
 Release bundles (generated `.sty` files and preview assets) are published on
 [GitHub Releases](https://github.com/hortulanusT/pgfplotsScientificColormaps/releases).
-Use tags in the format `scm-vX.Y.Z` (for example `scm-v8.0.1`) to trigger
-the release workflow.
+Repository releases use tags in the format `vX.Y.Z` (for example `v1.1.0`);
+tags in the format `scm-vX.Y.Z` are reserved for releases that track an
+upstream Scientific Colour Maps version bump. Every release states which
+Scientific Colour Maps version it was generated from.
 
 ## License
 

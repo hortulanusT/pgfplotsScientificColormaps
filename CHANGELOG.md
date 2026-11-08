@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-11-08
+
 ### Changed
 - **Breaking**: loading a categorical colormap package no longer re-styles
   every plot in the document. The `every axis` cycle list, `bar cycle list`,
