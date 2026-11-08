@@ -15,6 +15,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Remove the documented `--include-cyclic` flag from the README;
   it never existed in `translate_colormaps.py`.
 
+### Added
+- `make test-latex` compiles a generated `loadall.tex` document that loads
+  every generated package, and CI builds it alongside `test.tex`, so
+  load-time errors in any of the 35 `.sty` files are caught instead of
+  only in `batlow`.
+
 ## [1.0.0] — 2026-04-12
 
 ### Added
