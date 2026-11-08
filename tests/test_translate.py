@@ -198,6 +198,19 @@ def test_generated_styles_pin_eponymous_colormap_as_default(tmp_path):
         assert content.find(pin) > last_definition
 
 
+def test_cyclic_variants_are_generated(tmp_path):
+    # The cyclic/omnidirectional "O" variants are ordinary colormaps and
+    # must not be excluded from generation.
+    translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
+
+    for name in ("bamO", "brocO", "corkO", "romaO", "vikO"):
+        style_file = tmp_path / f"{name}.sty"
+        assert style_file.exists(), f"{name}.sty is not generated"
+        content = style_file.read_text(encoding="utf-8")
+        assert f"/pgfplots/colormap = {{{name}}}" in content
+        assert f"\\pgfplotsset{{colormap name={name}}}" in content
+
+
 SCIENTIFIC_NOTATION = re.compile(r"\d[eE][-+]?\d")
 
 

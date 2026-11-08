@@ -42,7 +42,6 @@ def should_generate(colourmap):
   return (
       colourmap.is_dir()
       and colourmap.stem[0] != "+"
-      and colourmap.stem[-1] != "O"
   )
 
 
@@ -57,9 +56,11 @@ def generate_styles(org_path, tikz_path):
   tikz_path.mkdir(exist_ok=True)
 
   for colourmap in sorted(org_path.iterdir(), key=lambda path: path.name):
-    # Skip metadata folders (names starting with "+") and cyclic/omnidirectional
-    # variants (names ending with "O", e.g. bamO, brocO, corkO, romaO, vikO).
-    # Cyclic maps require different PGFplots handling and are excluded intentionally.
+    # Skip metadata folders (names starting with "+"). The cyclic/
+    # omnidirectional "O" variants (bamO, brocO, corkO, romaO, vikO)
+    # are ordinary colormaps as far as PGFplots is concerned and flow
+    # through the same pipeline; their periodic semantics are the
+    # user's job and documented in the README.
     if not should_generate(colourmap):
       continue
 

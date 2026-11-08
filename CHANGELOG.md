@@ -59,9 +59,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the `--input` default of `translate_colormaps.py`.
 
 ### Added
+- The cyclic/omnidirectional colormaps (`bamO`, `brocO`, `corkO`, `romaO`,
+  `vikO`) are now generated, bringing the total to 40 packages. They are
+  ordinary colormaps as far as PGFplots is concerned; the README documents
+  their periodic semantics. Verified programmatically: rendered colours
+  match the source data within a channel delta of 2, and the wrap-around
+  (first and last colour nearly equal) is visible in the render.
 - `make test-latex` compiles a generated `loadall.tex` document that loads
   every generated package, and CI builds it alongside `test.tex`, so
-  load-time errors in any of the 35 `.sty` files are caught instead of
+  load-time errors in any of the 40 `.sty` files are caught instead of
   only in `batlow`.
 
 ## [1.0.0] — 2026-04-12

@@ -96,6 +96,7 @@ both as the example document and as the source for these README preview assets.
 | Sequential | acton, bamako, batlow, batlowK, batlowW, bilbao, buda, davos, devon, glasgow, grayC, hawaii, imola, lajolla, lapaz, lipari, navia, naviaW, nuuk, oslo, tokyo, turku |
 | Diverging | bam, berlin, broc, cork, lisbon, managua, roma, tofino, vik |
 | Multi-sequential | bukavu, fes, oleron, vanimo |
+| Cyclic/omnidirectional | bamO, brocO, corkO, romaO, vikO |
 
 Each colormap provides:
 - **Continuous** variant: `batlow`
@@ -103,10 +104,14 @@ Each colormap provides:
 - **Categorical** cycle lists (if available): `\pgfplotscreateplotcyclelist{batlow}{…}`
 
 > **Note on "O" variants** (`bamO`, `brocO`, `corkO`, `romaO`, `vikO`):
-> These are cyclic/omnidirectional versions of diverging maps. They are
-> present in the upstream data but intentionally excluded from generation
-> because PGFplots handles cyclic colormaps differently and their inclusion
-> would require separate handling.
+> These are cyclic/omnidirectional maps: both ends of the colormap
+> represent the same class of data, so the colour scale wraps around —
+> use them for periodic quantities such as phase or direction, where
+> values just below the minimum and just above the maximum should get
+> similar colours. PGFplots has no special notion of cyclic colormaps,
+> so they are provided as ordinary colormaps; making the wrap-around
+> meaningful (e.g. by scaling your data so the full period maps onto
+> the colormap range) is up to you.
 
 ## Version
 
