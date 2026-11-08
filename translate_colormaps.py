@@ -100,6 +100,13 @@ def generate_styles(org_path, tikz_path):
           f.write(f"  }},\n")
         f.write(f"}}\n\n")
 
+      # Every /pgfplots/colormap definition activates itself as the
+      # document default, so without an explicit pin the last defined
+      # colormap (a discrete variant) would silently win. Re-assert the
+      # eponymous continuous map so loading the package always makes
+      # <name> the default colormap.
+      f.write(f"\\pgfplotsset{{colormap name={colourmap.stem}}}\n\n")
+
       if colourmap.joinpath("CategoricalPalettes").exists():
         categorie_colours = np.loadtxt(colourmap.joinpath("CategoricalPalettes", f"{colourmap.stem}S.txt"))
         

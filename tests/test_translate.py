@@ -150,6 +150,24 @@ def test_arealegendstyle_is_central_home_of_legend_styles():
     assert "bar legend/.style" in content
 
 
+def test_generated_styles_pin_eponymous_colormap_as_default(tmp_path):
+    # Every /pgfplots/colormap definition activates itself as the
+    # document default, so without an explicit pin the last defined
+    # variant (a discrete one) silently became the default colormap.
+    translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
+
+    for colourmap_dir in selected_source_directories():
+        colourmap = colourmap_dir.name
+        content = (tmp_path / f"{colourmap}.sty").read_text(encoding="utf-8")
+        pin = f"\\pgfplotsset{{colormap name={colourmap}}}"
+        assert content.count(pin) == 1, (
+            f"{colourmap}.sty must pin its eponymous colormap as default exactly once"
+        )
+        # the pin must come after every colormap definition it overrides
+        last_definition = content.rfind("/pgfplots/colormap = ")
+        assert content.find(pin) > last_definition
+
+
 SCIENTIFIC_NOTATION = re.compile(r"\d[eE][-+]?\d")
 
 

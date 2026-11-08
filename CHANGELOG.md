@@ -18,6 +18,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   so `test.tex` can build with the `standalone` class.
 
 ### Fixed
+- Generated packages end with `\pgfplotsset{colormap name=<name>}`, making
+  the eponymous continuous colormap the deterministic document default.
+  Previously, every `/pgfplots/colormap` definition silently activated
+  itself, so the discrete variants (defined last) won: loading `batlow`
+  made `batlow100` the default colormap, and the "Continuous Colormap"
+  page of `test.tex` rendered the 100-sample variant (the continuous
+  preview image changes accordingly).
 - Format all colour values in generated `.sty` files as fixed-point decimals.
   Small values were previously emitted in scientific notation (e.g. `3e-05`),
   which xcolor cannot parse, so loading `bamako.sty` failed with
