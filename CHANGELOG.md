@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Format all colour values in generated `.sty` files as fixed-point decimals.
+  Small values were previously emitted in scientific notation (e.g. `3e-05`),
+  which xcolor cannot parse, so loading `bamako.sty` failed with
+  `Missing = inserted for \ifnum`.
+- Regression test asserting that generated files contain no scientific
+  notation.
+
 ## [1.0.0] — 2026-04-12
 
 ### Added

@@ -100,3 +100,23 @@ def test_generated_styles_match_categorical_variants_in_source(tmp_path):
         else:
             assert "\\definecolorset" not in content
             assert "\\pgfplotscreateplotcyclelist" not in content
+
+
+SCIENTIFIC_NOTATION = re.compile(r"\d[eE][-+]?\d")
+
+
+def test_generated_styles_avoid_scientific_notation(tmp_path):
+    # xcolor cannot parse scientific notation without a decimal point in the
+    # mantissa (3e-05 fails, 3.0e-05 passes), so all emitted values must be
+    # fixed-point decimals. This guards against regressions in the number
+    # formatting of generated files.
+    translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
+
+    for style_file in sorted(tmp_path.glob("*.sty")):
+        content = style_file.read_text(encoding="utf-8")
+        match = SCIENTIFIC_NOTATION.search(content)
+        assert match is None, (
+            f"{style_file.name} contains scientific notation "
+            f"({match.group(0)!r}), which xcolor cannot parse; "
+            "all colour values must be formatted as fixed-point decimals"
+        )

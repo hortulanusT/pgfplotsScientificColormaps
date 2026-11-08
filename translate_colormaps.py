@@ -46,6 +46,13 @@ def should_generate(colourmap):
   )
 
 
+def format_rgb(row):
+  # Values are written with six decimal places, matching the source data
+  # precision. The default float repr would emit scientific notation for
+  # small values (e.g. 3e-05), which xcolor cannot parse.
+  return f"{row[0]:.6f},{row[1]:.6f},{row[2]:.6f}"
+
+
 def generate_styles(org_path, tikz_path):
   tikz_path.mkdir(exist_ok=True)
 
@@ -81,7 +88,7 @@ def generate_styles(org_path, tikz_path):
       f.write(f"\\pgfplotsset{{\n")
       f.write(f"  /pgfplots/colormap = {{{colourmap.stem}}}{{\n")
       for row in cmap_data:
-        f.write(f"      rgb=({row[0]},{row[1]},{row[2]})\n")
+        f.write(f"      rgb=({format_rgb(row)})\n")
       f.write(f"  }}\n")
       f.write(f"}}\n\n")
 
@@ -98,8 +105,8 @@ def generate_styles(org_path, tikz_path):
         
         f.write(f"\\definecolorset{{rgb}}{{{colourmap.stem}}}{{}}{{\n")
         for i_row, row in enumerate(categorie_colours[:-1]):
-          f.write(f"  {ALPHABET[i_row]},{row[0]},{row[1]},{row[2]};\n")
-        f.write(f"  {ALPHABET[len(categorie_colours)-1]},{categorie_colours[-1][0]},{categorie_colours[-1][1]},{categorie_colours[-1][2]}\n")
+          f.write(f"  {ALPHABET[i_row]},{format_rgb(row)};\n")
+        f.write(f"  {ALPHABET[len(categorie_colours)-1]},{format_rgb(categorie_colours[-1])}\n")
         f.write(f"  }}\n\n")
 
         f.write(f"\\pgfplotscreateplotcyclelist{{{colourmap.stem}}}{{\n")
