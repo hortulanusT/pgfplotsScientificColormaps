@@ -131,16 +131,6 @@ def generate_styles(org_path, tikz_path):
         f.write(f"  area cycle list/.style = {{\n")
         f.write(f"    cycle list name= {colourmap.stem} fill\n")
         f.write(f"  }},\n")
-        f.write(f"  area legend/.style = {{\n")
-        f.write(f"    legend image code/.code = {{\n")
-        f.write(f"      \\fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);\n")
-        f.write(f"    }}\n")
-        f.write(f"  }},\n")
-        f.write(f"  bar legend/.style = {{\n")
-        f.write(f"    legend image code/.code = {{\n")
-        f.write(f"      \\fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);\n")
-        f.write(f"    }}\n")
-        f.write(f"  }},\n")
         f.write(f"}}\n\n")
 
 

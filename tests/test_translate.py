@@ -123,6 +123,33 @@ def test_generated_styles_match_categorical_variants_in_source(tmp_path):
             assert "\\pgfplotscreateplotcyclelist" not in content
 
 
+def test_generated_styles_do_not_ship_legend_styles(tmp_path):
+    # Legend styles are centralized in arealegendstyle.sty; generated
+    # packages must not duplicate them.
+    translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
+
+    for style_file in sorted(tmp_path.glob("*.sty")):
+        content = style_file.read_text(encoding="utf-8")
+        assert "area legend" not in content, (
+            f"{style_file.name} ships an area legend override; "
+            "legend styles belong in arealegendstyle.sty"
+        )
+        assert "bar legend" not in content, (
+            f"{style_file.name} ships a bar legend override; "
+            "legend styles belong in arealegendstyle.sty"
+        )
+
+
+def test_arealegendstyle_is_central_home_of_legend_styles():
+    content = (REPO_ROOT / "arealegendstyle.sty").read_text(encoding="utf-8")
+
+    assert "\\ProvidesPackage{arealegendstyle}" in content
+    assert "\\RequirePackage{pgfplots}" in content
+    # the two styles the generated categorical packages rely on
+    assert "area legend/.style" in content
+    assert "bar legend/.style" in content
+
+
 SCIENTIFIC_NOTATION = re.compile(r"\d[eE][-+]?\d")
 
 

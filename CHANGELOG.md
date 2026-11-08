@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Legend styles are centralized in `arealegendstyle.sty` instead of being
+  duplicated into every generated categorical package: the file now carries
+  proper `\ProvidesPackage`/`\RequirePackage{pgfplots}` headers and the
+  previously missing `bar legend` style, and the generator no longer emits
+  `area legend`/`bar legend` overrides. Rendering is unchanged.
 - The upstream-update workflow queries Zenodo's InvenioRDM API through
   `scripts/detect_upstream_update.py` and `scripts/apply_upstream_update.py`
   (extracted from inline workflow code), derives the version-specific

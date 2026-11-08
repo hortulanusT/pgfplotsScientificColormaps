@@ -1,5 +1,16 @@
+% Central home of the legend styles shared by the generated Scientific
+% Colour Maps packages: they load this file instead of shipping their
+% own copies of the area/bar legend overrides.
+\ProvidesPackage{arealegendstyle}[2026/11/08 Filled legend swatches for PGFplots]
+\RequirePackage{pgfplots}
+
 \pgfplotsset{
   area legend/.style = {
+    legend image code/.code = {
+      \fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
+    }
+  },
+  bar legend/.style = {
     legend image code/.code = {
       \fill[##1] (0cm,-0.1cm) rectangle (0.6cm,0.1cm);
     }
