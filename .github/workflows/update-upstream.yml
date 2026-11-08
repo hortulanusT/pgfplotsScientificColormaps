@@ -59,6 +59,7 @@ jobs:
           make clean download
           make generate
           make test
+          make test-latex
           make preview-images
 
       - name: Suggest next tag

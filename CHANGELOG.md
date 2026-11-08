@@ -27,6 +27,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   proper `\ProvidesPackage`/`\RequirePackage{pgfplots}` headers and the
   previously missing `bar legend` style, and the generator no longer emits
   `area legend`/`bar legend` overrides. Rendering is unchanged.
+- The upstream-update workflow runs `make test-latex` in addition to the
+  Python tests, so the automated update PR is gated on every generated
+  package compiling, not only on the generator's output being well-formed.
 - The upstream-update workflow queries Zenodo's InvenioRDM API through
   `scripts/detect_upstream_update.py` and `scripts/apply_upstream_update.py`
   (extracted from inline workflow code), derives the version-specific
