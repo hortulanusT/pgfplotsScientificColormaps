@@ -9,6 +9,9 @@ SCIENTIFIC_COLOUR_MAPS_VERSION = "8.0.1"
 SCIENTIFIC_COLOUR_MAPS_DATE = "2023/10/05"
 SCIENTIFIC_COLOUR_MAPS_VERSION_DOI = "10.5281/zenodo.8409685"
 SCIENTIFIC_COLOUR_MAPS_PARENT_DOI = "10.5281/zenodo.1243862"
+SCIENTIFIC_COLOUR_MAPS_SOURCE_DIR = (
+    f"ScientificColourMaps{SCIENTIFIC_COLOUR_MAPS_VERSION.split('.')[0]}"
+)
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ALPHABET = list(''.join(word) for word in
@@ -23,10 +26,10 @@ def parse_args(argv=None):
     )
     parser.add_argument(
         "--input",
-        default="ScientificColourMaps8",
+        default=SCIENTIFIC_COLOUR_MAPS_SOURCE_DIR,
         metavar="DIR",
         help="Path to the extracted ScientificColourMaps directory "
-             "(default: ScientificColourMaps8)",
+             f"(default: {SCIENTIFIC_COLOUR_MAPS_SOURCE_DIR})",
     )
     parser.add_argument(
         "--output",

@@ -26,9 +26,9 @@ The full pipeline consists of four steps:
 make download
 ```
 
-This fetches `ScientificColourMaps8.zip` from Zenodo
-([DOI 10.5281/zenodo.8409685](https://doi.org/10.5281/zenodo.8409685))
-and extracts it into `ScientificColourMaps8/`.
+This fetches the upstream Scientific Colour Maps archive from Zenodo
+and extracts it into the corresponding source directory. The archive URL and
+directory name track the upstream version recorded by the update workflow.
 The source data is intentionally **not** committed to this repository.
 
 ### 2. Generate the LaTeX style files
@@ -39,8 +39,8 @@ make generate
 python translate_colormaps.py
 ```
 
-This reads every colormap directory under `ScientificColourMaps8/` and writes
-the corresponding `.sty` file into `ScientificColourMapsTikz/`.
+This reads every colormap directory under the extracted source directory and
+writes the corresponding `.sty` file into `ScientificColourMapsTikz/`.
 
 ### 3. Install the style files
 

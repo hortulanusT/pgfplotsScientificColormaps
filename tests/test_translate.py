@@ -12,8 +12,7 @@ import translate_colormaps
 def source_dir():
     """Locate the downloaded Scientific Colour Maps source directory.
 
-    The directory name carries the upstream major version
-    (ScientificColourMaps8, ScientificColourMaps9, ...), so it is
+    The directory name carries the upstream major version, so it is
     discovered by pattern instead of a hardcoded name; otherwise the
     tests would break whenever the upstream-update automation moves to
     a new major version.

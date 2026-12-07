@@ -2,8 +2,7 @@
 """Detect whether a new upstream Scientific Colour Maps release is available on Zenodo.
 
 Writes step outputs to $GITHUB_OUTPUT (update_needed, latest_version, latest_doi,
-latest_date_iso, latest_date_slash, latest_zip_url, latest_zip_filename,
-latest_source_dir, citation_year, parent_doi).
+latest_date_iso, latest_date_slash, citation_year, parent_doi).
 """
 
 import json
@@ -32,12 +31,6 @@ def main():
     if not re.match(r'^\d+(\.\d+)*$', latest_version):
         raise SystemExit(f"Unexpected version format: {latest_version!r}")
 
-    record_id = record.get("id")
-    major_version = latest_version.split(".")[0]
-    zip_filename = f"ScientificColourMaps{major_version}.zip"
-    source_dir = f"ScientificColourMaps{major_version}"
-    zip_url = f"https://zenodo.org/records/{record_id}/files/{zip_filename}"
-
     text = Path("translate_colormaps.py").read_text(encoding="utf-8")
     match_version = re.search(r'SCIENTIFIC_COLOUR_MAPS_VERSION = "([^"]+)"', text)
     match_doi = re.search(r'SCIENTIFIC_COLOUR_MAPS_VERSION_DOI = "([^"]+)"', text)
@@ -59,9 +52,6 @@ def main():
         fh.write(f"latest_doi={latest_doi}\n")
         fh.write(f"latest_date_iso={publication_date}\n")
         fh.write(f"latest_date_slash={date_slash}\n")
-        fh.write(f"latest_zip_url={zip_url}\n")
-        fh.write(f"latest_zip_filename={zip_filename}\n")
-        fh.write(f"latest_source_dir={source_dir}\n")
         fh.write(f"citation_year={citation_year}\n")
         fh.write(f"parent_doi={PARENT_DOI}\n")
 

@@ -1,9 +1,14 @@
-ZENODO_URL  := https://zenodo.org/records/8409685/files/ScientificColourMaps8.zip
-ZIP_FILE    := ScientificColourMaps8.zip
-SOURCE_DIR  := ScientificColourMaps8
 OUTPUT_DIR  := ScientificColourMapsTikz
 SCRIPT      := translate_colormaps.py
 PREVIEW_DIR := docs
+
+UPSTREAM_VERSION := $(shell sed -n 's/^SCIENTIFIC_COLOUR_MAPS_VERSION = "\([^"]*\)"/\1/p' $(SCRIPT))
+UPSTREAM_DOI     := $(shell sed -n 's/^SCIENTIFIC_COLOUR_MAPS_VERSION_DOI = "\([^"]*\)"/\1/p' $(SCRIPT))
+UPSTREAM_MAJOR   := $(firstword $(subst ., ,$(UPSTREAM_VERSION)))
+ZENODO_RECORD_ID := $(lastword $(subst ., ,$(UPSTREAM_DOI)))
+ZENODO_URL       := https://zenodo.org/records/$(ZENODO_RECORD_ID)/files/ScientificColourMaps$(UPSTREAM_MAJOR).zip
+ZIP_FILE         := ScientificColourMaps$(UPSTREAM_MAJOR).zip
+SOURCE_DIR       := ScientificColourMaps$(UPSTREAM_MAJOR)
 
 .PHONY: all download generate test test-latex preview-images clean
 
