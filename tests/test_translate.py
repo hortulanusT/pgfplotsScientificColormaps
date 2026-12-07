@@ -34,8 +34,9 @@ SOURCE_DIR = source_dir()
 
 
 def selected_source_directories():
+    source_root = translate_colormaps.resolve_source_root(SOURCE_DIR)
     return [
-        path for path in sorted(SOURCE_DIR.iterdir(), key=lambda path: path.name)
+        path for path in sorted(source_root.iterdir(), key=lambda path: path.name)
         if translate_colormaps.should_generate(path)
     ]
 
@@ -56,15 +57,33 @@ def discrete_variants_for(colourmap_dir):
     return variants
 
 
+def test_generated_styles_handle_archive_with_wrapped_source_directory(tmp_path):
+    source_root = tmp_path / "ScientificColourMaps9"
+    colourmap_dir = source_root / "ScientificColourMaps9" / "testmap"
+    colourmap_dir.mkdir(parents=True)
+    (colourmap_dir / "testmap.txt").write_text(
+        "0.0 0.0 0.0\n1.0 1.0 1.0\n",
+        encoding="utf-8",
+    )
+
+    output_dir = tmp_path / "generated"
+    translate_colormaps.generate_styles(source_root, output_dir)
+
+    generated_style = output_dir / "testmap.sty"
+    assert generated_style.exists()
+    assert "\\ProvidesPackage{testmap}" in generated_style.read_text(encoding="utf-8")
+
+
 def test_generated_file_set_matches_selected_source_directories(tmp_path):
     translate_colormaps.generate_styles(SOURCE_DIR, tmp_path)
 
+    source_root = translate_colormaps.resolve_source_root(SOURCE_DIR)
     expected = {path.name for path in selected_source_directories()}
     generated = {path.stem for path in tmp_path.glob("*.sty")}
 
     assert generated == expected
 
-    for source_path in SOURCE_DIR.iterdir():
+    for source_path in source_root.iterdir():
         if source_path.is_dir() and not translate_colormaps.should_generate(source_path):
             assert not (tmp_path / f"{source_path.name}.sty").exists()
 
