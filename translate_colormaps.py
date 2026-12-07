@@ -52,7 +52,13 @@ def format_rgb(row):
   return f"{row[0]:.6f},{row[1]:.6f},{row[2]:.6f}"
 
 
+def resolve_source_root(org_path):
+  nested_path = org_path / org_path.name
+  return nested_path if nested_path.is_dir() else org_path
+
+
 def generate_styles(org_path, tikz_path):
+  org_path = resolve_source_root(org_path)
   tikz_path.mkdir(exist_ok=True)
 
   for colourmap in sorted(org_path.iterdir(), key=lambda path: path.name):
