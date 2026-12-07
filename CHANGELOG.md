@@ -61,9 +61,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   major version (previously only a single major version, so a bump could
   have committed ~80 MB of upstream source data to the automated update PR),
   and the test suite discovers the downloaded source directory by pattern
-  instead of hardcoding a specific version. Upstream updates also keep the
-  README's source metadata and the `--input` default of
-  `translate_colormaps.py` in sync.
+  instead of hardcoding a specific version. The Makefile's archive path and
+  the generator's default source directory now derive from version metadata,
+  while upstream updates refresh that metadata and the README citation.
 
 ### Added
 - The cyclic/omnidirectional colormaps (`bamO`, `brocO`, `corkO`, `romaO`,

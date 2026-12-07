@@ -40,9 +40,6 @@ jobs:
           LATEST_DOI: ${{ steps.detect.outputs.latest_doi }}
           LATEST_DATE_ISO: ${{ steps.detect.outputs.latest_date_iso }}
           LATEST_DATE_SLASH: ${{ steps.detect.outputs.latest_date_slash }}
-          LATEST_ZIP_URL: ${{ steps.detect.outputs.latest_zip_url }}
-          LATEST_ZIP_FILENAME: ${{ steps.detect.outputs.latest_zip_filename }}
-          LATEST_SOURCE_DIR: ${{ steps.detect.outputs.latest_source_dir }}
           CITATION_YEAR: ${{ steps.detect.outputs.citation_year }}
 
       - name: Install dependencies for regeneration and checks
