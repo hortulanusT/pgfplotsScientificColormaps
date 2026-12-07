@@ -58,12 +58,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   it never existed in `translate_colormaps.py`.
 - The upstream-update flow no longer breaks on a major version bump:
   `.gitignore` now ignores the downloaded source tree and zip for any
-  major version (previously only version 8, so a v9 update would have
-  committed ~80 MB of upstream source data to the automated update PR),
+  major version (previously only a single major version, so a bump could
+  have committed ~80 MB of upstream source data to the automated update PR),
   and the test suite discovers the downloaded source directory by pattern
-  instead of hardcoding `ScientificColourMaps8`. Upstream updates also
-  patch the remaining `ScientificColourMaps8` mentions in the README and
-  the `--input` default of `translate_colormaps.py`.
+  instead of hardcoding a specific version. Upstream updates also
+  refresh the version-specific source-directory references in the README
+  and the `--input` default of `translate_colormaps.py`.
 
 ### Added
 - The cyclic/omnidirectional colormaps (`bamO`, `brocO`, `corkO`, `romaO`,
