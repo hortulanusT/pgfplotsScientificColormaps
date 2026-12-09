@@ -100,7 +100,8 @@ both as the example document and as the source for these README preview assets.
 
 Each colormap provides:
 - **Continuous** variant: `batlow`
-- **Discrete** variants (if available): `batlow10`, `batlow25`, `batlow50`, `batlow100`
+- **Discrete** variants (if available): sizes follow the upstream palette files,
+  for example `batlow10`, `batlow25`, `batlow50`, `batlow100`
 - **Categorical** cycle lists (if available): `\pgfplotscreateplotcyclelist{batlow}{…}`
 
 > **Note on "O" variants** (`bamO`, `brocO`, `corkO`, `romaO`, `vikO`):
