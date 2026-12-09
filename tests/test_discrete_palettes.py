@@ -1,5 +1,7 @@
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 
 import pytest
@@ -37,3 +39,22 @@ def test_generated_discrete_variants_follow_source_files(tmp_path, sizes):
     for size in sizes or ():
         assert f"samples of colormap = {{{size} of testmap, sample for=const}}" in content
     assert ("samples of colormap" in content) == bool(sizes)
+
+
+@pytest.mark.skipif(shutil.which("latexmk") is None, reason="latexmk is not installed")
+def test_preview_builds_without_upstream_discrete_palettes(tmp_path):
+    colourmap = tmp_path / "source" / "batlow"
+    categorical = colourmap / "CategoricalPalettes"
+    categorical.mkdir(parents=True)
+    colours = "0 0 0\n0.25 0.25 0.25\n0.5 0.5 0.5\n0.75 0.75 0.75\n1 1 1\n"
+    (colourmap / "batlow.txt").write_text(colours, encoding="utf-8")
+    (categorical / "batlowS.txt").write_text(colours, encoding="utf-8")
+    translate_colormaps.generate_styles(tmp_path / "source", tmp_path / "ScientificColourMapsTikz")
+    for filename in ("test.tex", "arealegendstyle.sty"):
+        shutil.copy(REPO_ROOT / filename, tmp_path / filename)
+
+    result = subprocess.run(
+        ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "test.tex"],
+        cwd=tmp_path, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+    assert result.returncode == 0, result.stdout
