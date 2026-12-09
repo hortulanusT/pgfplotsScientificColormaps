@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Publish an SCM release after its version change reaches `main`, with a
+  manual workflow option for a missed release, and upgrade JavaScript actions
+  to Node 24-based versions.
+- Remove obsolete generated packages when regenerating for an upstream update
+  or release, and include README preview images in release bundles.
+
 ## [1.1.0] — 2026-11-08
 
 ### Changed
