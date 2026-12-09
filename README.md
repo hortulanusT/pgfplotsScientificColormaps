@@ -120,7 +120,7 @@ Each colormap provides:
 
 | Component | Version | Date |
 |---|---|---|
-| This repository | v1.1.0 | 2026-11-08 |
+| This repository | v1.2.0 | 2026-12-09 |
 | Scientific Colour Maps | 9.0.0 | 2026-11-18 |
 | Zenodo DOI | [10.5281/zenodo.24343380](https://doi.org/10.5281/zenodo.24343380) | |
 
@@ -144,12 +144,10 @@ approval; the update workflow also runs its own checks before opening the PR.
 The merge into `main` must not use a workflow's `GITHUB_TOKEN`, since pushes
 made with that token do not trigger the Release workflow.
 
-To publish the already-merged Scientific Colour Maps 9.0.0 update, first
-merge these workflow changes, then select **Actions → Release → Run workflow**
-on `main`. This creates `scm-v9.0.0` and its release. The same manual action
-can recover a missed SCM release; it refuses to reuse a tag pointing to a
-different commit. Re-run a failed release workflow at its original commit if
-the tag was already created.
+To recover a missed SCM release, select **Actions → Release → Run workflow**
+on `main`. This creates the tag for the currently tracked SCM version. It
+refuses to reuse a tag pointing to a different commit; re-run a failed release
+workflow at its original commit if the tag was already created.
 
 For a repository-only release, push a `vX.Y.Z` tag at the desired commit; the
 Release workflow builds and publishes that tag. An `scm-vX.Y.Z` tag must match

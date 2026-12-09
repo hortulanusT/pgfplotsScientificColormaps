@@ -5,7 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-09
+
 ### Changed
+- Update to Scientific Colour Maps 9.0.0 and regenerate the packages and
+  preview images, including the new `batlowO`, `delphi`, and `ston` packages.
 - Publish an SCM release after its version change reaches `main`, with a
   manual workflow option for a missed release, and upgrade JavaScript actions
   to Node 24-based versions.
