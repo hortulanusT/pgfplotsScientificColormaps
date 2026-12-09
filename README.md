@@ -121,8 +121,8 @@ Each colormap provides:
 | Component | Version | Date |
 |---|---|---|
 | This repository | v1.1.0 | 2026-11-08 |
-| Scientific Colour Maps | 8.0.1 | 2023-10-05 |
-| Zenodo DOI | [10.5281/zenodo.8409685](https://doi.org/10.5281/zenodo.8409685) | |
+| Scientific Colour Maps | 9.0.0 | 2026-11-18 |
+| Zenodo DOI | [10.5281/zenodo.24343380](https://doi.org/10.5281/zenodo.24343380) | |
 
 Release bundles (generated `.sty` files and preview assets) are published on
 [GitHub Releases](https://github.com/hortulanusT/pgfplotsScientificColormaps/releases).
@@ -142,5 +142,5 @@ for the full terms.
 
 Please cite Crameri's work when using these colormaps in publications:
 
-> Crameri, F. (2023). Scientific colour maps (8.0.1). Zenodo.
-> https://doi.org/10.5281/zenodo.8409685
+> Crameri, F. (2026). Scientific colour maps (9.0.0). Zenodo.
+> https://doi.org/10.5281/zenodo.24343380
