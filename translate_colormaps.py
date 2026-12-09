@@ -2,6 +2,7 @@
 
 import argparse
 import itertools
+import re
 import numpy as np
 from pathlib import Path
 
@@ -108,9 +109,17 @@ def generate_styles(org_path, tikz_path):
       f.write(f"  }}\n")
       f.write(f"}}\n\n")
 
-      if colourmap.joinpath("DiscretePalettes").exists():
+      discrete_dir = colourmap / "DiscretePalettes"
+      discrete_pattern = re.compile(rf"{re.escape(colourmap.stem)}(\d+)\.txt")
+      discrete_variants = []
+      for path in discrete_dir.glob("*.txt"):
+        match = discrete_pattern.fullmatch(path.name)
+        if path.is_file() and match:
+          discrete_variants.append(match.group(1))
+
+      if discrete_variants:
         f.write(f"\\pgfplotsset{{\n")
-        for discrete_num in [10,25,50,100]:
+        for discrete_num in sorted(discrete_variants, key=int):
           f.write(f"  /pgfplots/colormap = {{{colourmap.stem}{discrete_num}}}{{\n")
           f.write(f"    samples of colormap = {{{discrete_num} of {colourmap.stem}, sample for=const}}\n")
           f.write(f"  }},\n")
