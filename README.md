@@ -74,7 +74,9 @@ Prefer local control? Load the package without the option and set
 `cycle list name=batlow`, `area legend`, and friends on individual axes.
 
 See `test.tex` for a full working example including surface plots, discrete
-colormaps, line cycle lists, stacked area charts, and grouped bar charts.
+colormaps, line cycle lists, stacked area charts, and grouped bar charts. Its
+discrete example samples the continuous map, so it does not depend on an
+upstream discrete palette being available.
 
 ## Preview
 
