@@ -161,9 +161,10 @@ workflow's `contents: write` permission.
 The translation tooling in this repository is released under the
 [MIT License](LICENSE).
 
-The Scientific Colour Maps data by Fabio Crameri are also MIT-licensed.
+The Scientific Colour Maps data by Fabio Crameri are also MIT-licensed;
+the upstream copyright and license notice is included in [LICENSE](LICENSE).
 See [doi.org/10.5281/zenodo.1243862](https://doi.org/10.5281/zenodo.1243862)
-for the full terms.
+for the upstream source.
 
 Please cite Crameri's work when using these colormaps in publications:
 
