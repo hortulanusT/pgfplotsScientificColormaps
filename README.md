@@ -131,6 +131,31 @@ tags in the format `scm-vX.Y.Z` are reserved for releases that track an
 upstream Scientific Colour Maps version bump. Every release states which
 Scientific Colour Maps version it was generated from.
 
+### Creating releases
+
+The **Update Upstream Scientific Colour Maps** workflow checks Zenodo weekly
+and can also be run manually from the Actions tab. It opens a pull request
+with regenerated packages when a new version is found. Review and merge that
+PR into `main`: the **Release** workflow detects the version change, builds
+and tests the bundle, and publishes it as `scm-v<upstream-version>`. Automatic
+PR creation requires Actions to be allowed to create pull requests in the
+repository settings. CI runs for PRs created with `GITHUB_TOKEN` require
+approval; the update workflow also runs its own checks before opening the PR.
+The merge into `main` must not use a workflow's `GITHUB_TOKEN`, since pushes
+made with that token do not trigger the Release workflow.
+
+To publish the already-merged Scientific Colour Maps 9.0.0 update, first
+merge these workflow changes, then select **Actions → Release → Run workflow**
+on `main`. This creates `scm-v9.0.0` and its release. The same manual action
+can recover a missed SCM release; it refuses to reuse a tag pointing to a
+different commit. Re-run a failed release workflow at its original commit if
+the tag was already created.
+
+For a repository-only release, push a `vX.Y.Z` tag at the desired commit; the
+Release workflow builds and publishes that tag. An `scm-vX.Y.Z` tag must match
+the upstream version recorded at that commit. Releases are published using the
+workflow's `contents: write` permission.
+
 ## License
 
 The translation tooling in this repository is released under the

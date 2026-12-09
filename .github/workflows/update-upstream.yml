@@ -15,12 +15,12 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.10'
 
@@ -54,6 +54,7 @@ jobs:
         if: steps.detect.outputs.update_needed == 'true'
         run: |
           make clean download
+          rm ScientificColourMapsTikz/*.sty
           make generate
           make test
           make test-latex
@@ -69,7 +70,7 @@ jobs:
 
       - name: Create pull request for upstream update
         if: steps.detect.outputs.update_needed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: bot/update-scientific-colour-maps-${{ steps.detect.outputs.latest_version }}
           delete-branch: true
